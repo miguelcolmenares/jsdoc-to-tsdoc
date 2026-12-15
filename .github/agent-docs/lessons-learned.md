@@ -25,7 +25,7 @@ Moved out of `AGENTS.md` (§8), text unchanged. Start from [`AGENTS.md`](../../A
   signature — it never runs the comment through the `@microsoft/tsdoc` parser
   `check` uses. A file with an unescaped `>` in prose was reported `valid` /
   HIGH confidence, "ready for `convert`", while `check` (and real
-  `tsdoc/syntax` lint) both failed it. See `image-optimizer` below.
+  `tsdoc/syntax` lint) both failed it. See [`image-optimizer`](./iteration-log.md#image-optimizer--the-5th-real-repo-and-what-it-exposed).
 - **`init`'s custom-tag scan doesn't know what `convert` already knows.** A
   legacy tag `convert` will delete outright (`@class`, `@function`, `@enum`, …)
   still gets reported as "unknown — register or remove", asking for a decision

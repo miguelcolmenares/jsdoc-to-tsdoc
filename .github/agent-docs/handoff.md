@@ -57,7 +57,7 @@ v0.1.0's full scope shipped, dogfooded end-to-end on a 4th real repo
 2026-08-20. v0.2.0 followed on 2026-08-24: `convert` now proves its own output
 is no worse than the input before writing it, the trailing-blank-line cleanup
 landed, and `PLAN.md` — the original product-plan document — was retired once
-everything in it was either shipped, superseded by this file and
+everything in it was either shipped, superseded by `AGENTS.md` and
 `CHANGELOG.md`, or filed as a tracked issue. `scan --classify --enrich=copilot|
 ollama|anthropic` (#55) followed: opt-in LLM suggestions for the LOW-confidence
 and STALE cases classification already finds, with zero effect on the

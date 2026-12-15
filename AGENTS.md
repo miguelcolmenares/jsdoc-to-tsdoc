@@ -34,17 +34,18 @@ init  →  convert  →  scaffold  →  escalate
 
 ---
 
-## Hard rules (a digest; the full text and the reasons are in the files in the table below)
+## Hard rules (a digest; full text and reasons are in the files below)
 
-- **DDD-lite: folder = domain, never tech layer.** No `utils/`, `helpers/`, `services/`. Each domain owns a barrel `index.ts` that is its only public contract; import through the barrel (`@/transformer`), never from internal files (§3).
-- **Transforms are pure, deterministic `Rule`s** in a fixed-order pipeline: same input, same output, no time, randomness or I/O (§4, decision 2).
-- **Never rewrite comments with raw regex over the whole string.** Go through `mapCommentLines` (§4, decision 3).
-- **Fallible operations return discriminated unions**, not throws. `throw` is reserved for programmer-error invariants (§4, decision 10).
-- **Non-destructive by default.** Every mutating command supports `--dry-run` and shows a unified diff before writing (§4, decision 7). `require-param`/`require-returns` stay **off** by default (§4, decision 6).
-- **ESM-only, `typescript` as a runtime dependency** (never bundled, never a peer), bundle target **< 500 KB gzipped** (§4, decision 11).
-- **Copilot review is requested automatically on every push** to an open PR. Do not post `@copilot review` by hand (§9).
-- **No release, tag or GitHub Release without the maintainer's explicit go.** The release is deferred on purpose. `publish.yml` fires only on a tag or a GitHub Release, never on a merge to `main` (§11).
-- **When a doc disagrees with the code, the code wins**; then update whichever doc drifted.
+- **DDD-lite: folder = domain, never tech layer.** No `utils/`, `helpers/`, `services/`. Each domain owns a barrel `index.ts`, its only public contract; import through the barrel (`@/transformer`), never from another domain's internal files (§3).
+- **Transforms are pure, deterministic `Rule`s** in a fixed-order pipeline: same input, same output, no time, randomness or I/O (§4 #2).
+- **Never rewrite comments with raw regex over the whole string.** Go through `mapCommentLines` (§4 #3).
+- **Fallible operations return discriminated unions**, not throws. `throw` is for programmer-error invariants (§4 #10).
+- **Non-destructive by default.** Every mutating command supports `--dry-run` and shows a unified diff before writing (§4 #7). `require-param`/`require-returns` stay **off** (§4 #6).
+- **ESM-only, `typescript` as a runtime dependency** (never bundled, never a peer), bundle target **< 500 KB gzipped** (§4 #11).
+- **A workflow requests a Copilot review on each push to a non-draft PR; do not post `@copilot review`.** A push made while a round is still pending gets no round of its own. After that round lands, re-request (re-run the `Request Copilot review` run, or add the reviewer by API) and check that the latest round's `commit_id` is the head. Detail: [§9](.github/agent-docs/pull-requests-and-reviews.md#9-working-with-pull-requests--reviews).
+- **Wait for a clean Copilot round before merging, even when the PR looks done.**
+- **The `[Unreleased]` backlog in `CHANGELOG.md` is held on purpose.** Do not bump `version`, push a tag (including the moving `v1` Action tag), create a GitHub Release, or run `publish.yml` by `workflow_dispatch` without the maintainer's explicit go. `.github/workflows/publish.yml` fires on a created GitHub Release or a manual dispatch, never on a merge to `main`.
+- **Update [`handoff.md`](.github/agent-docs/handoff.md) as the last step of any iteration that changes what "next up" means.** An iteration is not finished until the decisions it produced are written down there.
 
 ---
 
@@ -101,19 +102,19 @@ npm run check:tsdoc    # builds, then runs the CLI's own `check` over this repo
 
 ## Where the rest lives
 
-The long sections of the old `AGENTS.md` are plain Markdown files in [`.github/agent-docs/`](./.github/agent-docs/). They load only when you open them, so read the one that matches the task before you start. Section numbers cited elsewhere (code comments, `.github/instructions/*`, `CHANGELOG.md`, for example `AGENTS.md §4 decision #10`) keep the old numbering and the table gives the file.
+The long sections of the old `AGENTS.md` are in [`.github/agent-docs/`](.github/agent-docs/). Open the one that matches the task first. Section numbers cited elsewhere (code comments, `.github/instructions/*`, `CHANGELOG.md`, for example `AGENTS.md §4 decision #10`) keep the old numbering.
 
 | Read when | File | Old section |
-|-----------|------|-------------|
-| You touch module layout, or need the data flow of `convert`, `scaffold`, `init`, `escalate` or `check` | [`architecture.md`](./.github/agent-docs/architecture.md) | §3 |
-| You change behaviour and need the reasoning behind a design decision (numbered 1 to 11) | [`design-decisions.md`](./.github/agent-docs/design-decisions.md) | §4 |
-| You add or change a command, a flag or an exit code | [`commands.md`](./.github/agent-docs/commands.md) | §5 |
-| You write or debug tests (patterns, coverage gate, command-test helpers) | [`testing.md`](./.github/agent-docs/testing.md) | §7 |
-| You hit a TSDoc, ESLint or idempotency trap, or want the real-world migration findings | [`lessons-learned.md`](./.github/agent-docs/lessons-learned.md) | §8 |
-| You open a PR, answer a review, or check a review thread | [`pull-requests-and-reviews.md`](./.github/agent-docs/pull-requests-and-reviews.md) | §9 and the process lessons at the end of §12 |
-| You look for the file that owns a change | [`where-to-look.md`](./.github/agent-docs/where-to-look.md) | §10 |
-| You start a session or resume after a context reset (shipped state, deferred work, what is next) | [`handoff.md`](./.github/agent-docs/handoff.md) | §2 and §11 |
-| You need the history of a decision or a trap that cost time (newest first) | [`iteration-log.md`](./.github/agent-docs/iteration-log.md) | §12 |
-| You edit Copilot customization (scoped instruction files and skills) | [`copilot-customization.md`](./.github/agent-docs/copilot-customization.md) | the end of `.github/copilot-instructions.md` |
+|---|---|---|
+| You touch module layout, or need a command's data flow | [`architecture.md`](.github/agent-docs/architecture.md) | §3 |
+| You need the reason behind a design decision | [`design-decisions.md`](.github/agent-docs/design-decisions.md) | §4 |
+| You add or change a command, flag or exit code | [`commands.md`](.github/agent-docs/commands.md) | §5 |
+| You write or debug tests | [`testing.md`](.github/agent-docs/testing.md) | §7 |
+| You hit a TSDoc, ESLint or idempotency trap | [`lessons-learned.md`](.github/agent-docs/lessons-learned.md) | §8 |
+| You open a PR or answer a review | [`pull-requests-and-reviews.md`](.github/agent-docs/pull-requests-and-reviews.md) | §9, and the process lessons at the end of §12 |
+| You look for the file that owns a change | [`where-to-look.md`](.github/agent-docs/where-to-look.md) | §10 |
+| You start or resume a session | [`handoff.md`](.github/agent-docs/handoff.md) | §2 and §11 |
+| You need the history of a decision (newest first) | [`iteration-log.md`](.github/agent-docs/iteration-log.md) | §12 |
+| You edit Copilot customization (instructions, skills) | [`copilot-customization.md`](.github/agent-docs/copilot-customization.md) | end of `.github/copilot-instructions.md` |
 
-Path-scoped Copilot rules stay in `.github/instructions/*.instructions.md`. Skills stay in `.github/skills/`.
+Path-scoped Copilot rules: `.github/instructions/`. Skills: `.github/skills/`.

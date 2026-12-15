@@ -6,7 +6,7 @@ Moved out of `.github/copilot-instructions.md`, text unchanged except the relati
 
 Repository-scoped agent guidance, as path-specific
 `.github/instructions/*.instructions.md` files (`applyTo` frontmatter globs)
-rather than growing this single file, plus reusable skills for the recurring
+rather than growing `.github/copilot-instructions.md`, plus reusable skills for the recurring
 tasks.
 
 - [x] **Architecture** — [`architecture.instructions.md`](../instructions/architecture.instructions.md)
@@ -17,7 +17,7 @@ tasks.
       breaker this project has actually hit, with the rule that handles each.
       General writing/commit-message policy already lived in
       [`documentation-language.instructions.md`](../instructions/documentation-language.instructions.md) —
-      this file is the deeper technical reference the two together replace.
+      [`tsdoc-gotchas.instructions.md`](../instructions/tsdoc-gotchas.instructions.md) is the deeper technical reference the two together replace.
 - [x] **Testing** — already covered by [`tests.instructions.md`](../instructions/tests.instructions.md)
       (`applyTo: "**/*.test.ts"`): Vitest patterns, temp-dir fixtures, the
       command test harness.
