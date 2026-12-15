@@ -1,6 +1,6 @@
 # Key design decisions
 
-Moved out of `AGENTS.md` (§4), text unchanged. Start from [`AGENTS.md`](../../AGENTS.md).
+Originally §4 of [`AGENTS.md`](../../AGENTS.md).
 
 ## 4. Key design decisions (and the reasoning)
 
@@ -46,9 +46,8 @@ Moved out of `AGENTS.md` (§4), text unchanged. Start from [`AGENTS.md`](../../A
 11. **ESM-only, `typescript` as a runtime dependency** (never bundle the
     compiler — it stays in `build.config.ts`'s `externals`),
     bundle target **< 500 KB gzipped** (CI-gated), heavy deps lazy-imported.
-    It was a *peer* dependency until it turned out that only npm auto-installs
-    peers: `yarn dlx` resolves in an isolated environment and crashed on
-    startup with `Cannot find package 'typescript'`. `pnpm dlx` was fine —
+    With `typescript` declared as a peer dependency, the CLI failed under
+    `yarn dlx` with `Cannot find package 'typescript'`. `pnpm dlx` was fine —
     pnpm 8+ auto-installs peers by default — but that was verified rather than
     assumed, after the first write-up guessed it behaved like Yarn. The peer
     pattern is for plugins that must share the host's instance, and this is not

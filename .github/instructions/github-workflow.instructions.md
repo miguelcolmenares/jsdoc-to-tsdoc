@@ -7,7 +7,8 @@ applyTo: "**"
 # GitHub Workflow — jsdoc-to-tsdoc
 
 Open-source Node/TypeScript CLI. No Jira, no ticket prefixes, no PHP tooling.
-Mirrors `AGENTS.md` §6 and §9.
+Mirrors [`AGENTS.md`](../../AGENTS.md) §6 and the
+[pull-request review guide](../agent-docs/pull-requests-and-reviews.md#9-working-with-pull-requests--reviews).
 
 ## Branch management
 
@@ -69,9 +70,8 @@ interfaces/types/consts, which false-positive on presence rules.
 
 ## Pull-request reviews
 
-Automated Copilot review is wired via `.github/workflows/request-copilot-review.yml`
-(re-requests on every push to an open PR). Until it lands on `main`, request Copilot
-manually after pushing: `gh pr comment <n> --body "@copilot review" | cat`.
+Follow the [pull-request review guide](../agent-docs/pull-requests-and-reviews.md#9-working-with-pull-requests--reviews)
+for eligible PRs, re-requesting a missed round, and verifying the reviewed commit.
 
 **Reviews (inline threads) vs conversation comments are different objects:**
 
@@ -109,7 +109,7 @@ Workflows in `.github/workflows/`:
 | File | Purpose |
 |------|---------|
 | `ci.yml` | typecheck + lint + coverage + build + bundle-size gate on push/PR to `main` |
-| `request-copilot-review.yml` | Re-request Copilot review on each PR push |
+| `request-copilot-review.yml` | Request Copilot review for ready PRs from this repository |
 | `auto-merge-dependabot.yml` | Auto-merge Dependabot **minor/patch** once required checks pass |
 
 - **Action pinning**: this repo pins to **major-version tags** (e.g. `actions/checkout@v7`,

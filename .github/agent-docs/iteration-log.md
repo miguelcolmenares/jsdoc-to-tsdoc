@@ -1,6 +1,6 @@
 # Iteration log
 
-Moved out of `AGENTS.md` (§12), text unchanged. Start from [`AGENTS.md`](../../AGENTS.md).
+Originally §12 of [`AGENTS.md`](../../AGENTS.md).
 
 ## 12. Iteration log (decisions that outlive the context window)
 
@@ -477,8 +477,8 @@ time. Skip the obvious; this is not a changelog (that is `CHANGELOG.md`).
   as individual GitHub issues (`future` label, #54–#62), each with enough
   context to act on without a shared planning doc providing it — a single
   roadmap file invites the same "prose says X, table says Y" drift that just
-  got retired. `AGENTS.md` (this file) is the one durable document left, and
-  only for engineering orientation, never roadmap/status tracking.
+  got retired. [`AGENTS.md`](../../AGENTS.md) points to the engineering
+  guides and decision history in [`.github/agent-docs/`](./).
 
 ### Dependabot release-age cooldown — the merge gate, not the lockfile
 
@@ -1191,4 +1191,3 @@ run measured the tool end to end on a repo with **zero prior history with it**:
   `tsdoc.json` with a fixed 2-space indent regardless of the project's own
   formatter config; on this repo's tabs-via-Prettier convention that meant an
   extra `prettier --write tsdoc.json` to match style before committing.
-

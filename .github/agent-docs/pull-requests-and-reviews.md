@@ -1,18 +1,18 @@
 # Working with pull requests and reviews
 
-Moved out of `AGENTS.md` (§9, and the process lessons that closed §12), text unchanged. Start from [`AGENTS.md`](../../AGENTS.md).
+Includes §9 and the review lessons from §12 of the original [`AGENTS.md`](../../AGENTS.md).
 
 ## 9. Working with pull requests & reviews
 
-- **Copilot review is requested automatically on every push** to an open PR by
-  `.github/workflows/request-copilot-review.yml`, which is live on `main`.
-  **Do not post `@copilot review` by hand.** Push, then wait: the workflow
-  appears as the `Request Copilot review` check, and the round follows. Manual
-  comments add nothing — three of them on PR #19 produced no round at all, and
-  the wait was the same either way.
-- A round is tied to the commit that was head when it ran, so a push during a
-  review means the next round covers the newer commit, not that the pending one
-  was lost.
+- [Request Copilot review](../workflows/request-copilot-review.yml) requests a
+  review when a non-draft PR from a branch in this repository opens, reopens,
+  is marked ready, or receives a push. Drafts and fork PRs are skipped.
+- A round covers the head commit it reviewed. If you push while a review is
+  pending, the workflow can miss the new head. Wait for the pending round to
+  finish and compare its `commit_id` with the PR head. If the current head
+  still needs a review, rerun `Request Copilot review` or request a round with
+  `gh pr edit <number> --add-reviewer @copilot`. Do not post an
+  `@copilot review` comment. Verify that the new review covers the current head.
 - When addressing review comments: fix + add a regression test, push, then
   **reply to each thread referencing the fixing commit** and **resolve the
   thread** (`resolveReviewThread` via GraphQL). Verify `0` unresolved before
@@ -37,5 +37,4 @@ Moved out of `AGENTS.md` (§9, and the process lessons that closed §12), text u
 - **The GitHub reviews API misleads in two specific ways.** It is paginated
   (`--paginate` is required), and your own replies are recorded as reviews by
   the repo owner with empty bodies — so a poll must filter on author **and**
-  commit. Also: Copilot reviews the commit that was head when it ran; pushing
-  afterwards does **not** re-trigger it, you must re-request explicitly.
+  commit.

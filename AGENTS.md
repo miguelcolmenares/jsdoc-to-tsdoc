@@ -42,8 +42,8 @@ init  →  convert  →  scaffold  →  escalate
 - **Fallible operations return discriminated unions**, not throws. `throw` is for programmer-error invariants (§4 #10).
 - **Non-destructive by default.** Every mutating command supports `--dry-run` and shows a unified diff before writing (§4 #7). `require-param`/`require-returns` stay **off** (§4 #6).
 - **ESM-only, `typescript` as a runtime dependency** (never bundled, never a peer), bundle target **< 500 KB gzipped** (§4 #11).
-- **A workflow requests a Copilot review on each push to a non-draft PR; do not post `@copilot review`.** A push made while a round is still pending gets no round of its own. After that round lands, re-request (re-run the `Request Copilot review` run, or add the reviewer by API) and check that the latest round's `commit_id` is the head. Detail: [§9](.github/agent-docs/pull-requests-and-reviews.md#9-working-with-pull-requests--reviews).
-- **Wait for a clean Copilot round before merging, even when the PR looks done.**
+- **A workflow requests Copilot review for non-draft PRs from branches in this repository.** Follow [§9](.github/agent-docs/pull-requests-and-reviews.md#9-working-with-pull-requests--reviews) to request a new round if the current head has no review.
+- **For eligible PRs, wait for a clean Copilot review of the current head before merging.**
 - **The `[Unreleased]` backlog in `CHANGELOG.md` is held on purpose.** Do not bump `version`, push a tag (including the moving `v1` Action tag), create a GitHub Release, or run `publish.yml` by `workflow_dispatch` without the maintainer's explicit go. `.github/workflows/publish.yml` fires on a created GitHub Release or a manual dispatch, never on a merge to `main`.
 - **Update [`handoff.md`](.github/agent-docs/handoff.md) as the last step of any iteration that changes what "next up" means.** An iteration is not finished until the decisions it produced are written down there.
 
