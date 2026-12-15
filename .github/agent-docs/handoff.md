@@ -1,6 +1,6 @@
 # Current state and resuming work
 
-Moved out of `AGENTS.md` (§2 and §11), text unchanged. Start from [`AGENTS.md`](../../AGENTS.md).
+Originally §2 and §11 of [`AGENTS.md`](../../AGENTS.md).
 
 ## 2. Current status (what is shipped)
 
@@ -16,8 +16,8 @@ Moved out of `AGENTS.md` (§2 and §11), text unchanged. Start from [`AGENTS.md`
 Domains present: `parser`, `scanner`, `transformer`, `scaffolder`, `generator`,
 `escalator`, `validator`, `classifier`, `enricher`, `reporter`, `prompter`,
 `writer`, `commands`.
-Every command in the table above has shipped; v0.1.0's full scope is done and
-v0.2.0 is published (see `CHANGELOG.md`).
+Every command in the table has shipped. See [`CHANGELOG.md`](../../CHANGELOG.md)
+for release history.
 
 **Picking work up again?** Go to §11 — it carries what to do next and why, and
 §12 carries the decisions and traps behind the code that is already here.
@@ -41,7 +41,7 @@ Develop locally → update all docs that describe the change → `/prepare-pr` �
 `/create-github-pr` → address review, iterating until a review adds no new
 comments → `/finalize-github-pr`. Then pick the next item and repeat.
 
-**Wait for a clean Copilot round before merging, even when the PR looks done.**
+**For eligible PRs, wait for a clean Copilot review of the current head before merging.**
 PR #19 was deliberately parked for one while the quota was out, and that round
 and the two after it each found something — a docstring contradicting the design
 it documented, then a Markdown nit whose class turned out to include a broken
@@ -56,17 +56,18 @@ v0.1.0's full scope shipped, dogfooded end-to-end on a 4th real repo
 (the reference repo, closed two scaffolding gaps), and published to npm on
 2026-08-20. v0.2.0 followed on 2026-08-24: `convert` now proves its own output
 is no worse than the input before writing it, the trailing-blank-line cleanup
-landed, and `PLAN.md` — the original product-plan document — was retired once
-everything in it was either shipped, superseded by `AGENTS.md` and
-`CHANGELOG.md`, or filed as a tracked issue. `scan --classify --enrich=copilot|
-ollama|anthropic` (#55) followed: opt-in LLM suggestions for the LOW-confidence
-and STALE cases classification already finds, with zero effect on the
-deterministic pipeline when the flag is absent — see the iteration log.
-**1.0.0** is prepared on `release/1.0.0-prep`, calling stable everything
-accumulated in `[Unreleased]` since 0.2.1 — five features (#55, #57, #58,
-#60, #62) and their fixes — but not yet released: no tag or GitHub Release
-has been created, and `publish.yml` fires only on those, never on a merge to
-`main`. Nothing is currently in flight.
+landed, and the original product plan (`PLAN.md`) was retired. Shipped work
+is recorded in [`CHANGELOG.md`](../../CHANGELOG.md), deferred work has its own
+issues, and [`AGENTS.md`](../../AGENTS.md) points to the engineering guides
+and decision history in [`.github/agent-docs/`](./).
+`scan --classify --enrich=copilot|ollama|anthropic` (#55) added opt-in LLM
+suggestions for the LOW-confidence and STALE cases found by classification.
+Without the flag, the deterministic pipeline runs as before. See the
+[iteration log](./iteration-log.md).
+
+[1.0.0](https://github.com/miguelcolmenares/jsdoc-to-tsdoc/releases/tag/v1.0.0)
+was the first stable release. Its [changelog entry](../../CHANGELOG.md#100---2026-09-09)
+records the features and fixes that accumulated after 0.2.1.
 
 ### Next up
 
