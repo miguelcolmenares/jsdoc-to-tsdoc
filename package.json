@@ -77,7 +77,7 @@
     "@microsoft/tsdoc-config": "^0.18.1",
     "citty": "^0.2.2",
     "diff": "^9.0.0",
-    "typescript": ">=5.0.0 <7.0.0"
+    "typescript": ">=5.0.0 <8.0.0"
   },
   "lint-staged": {
     "*.{ts,mts,mjs,json}": [
